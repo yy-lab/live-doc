@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live PDF</title>
+<link rel="stylesheet" href="viewer.css">
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#e5e7e9; color:#242831; font:13px system-ui; overflow-anchor:none }
+header, footer { display:flex; align-items:center; gap:7px }
+header { height:42px; background:white; position:fixed; inset:0 0 auto; z-index:20; padding:0 10px; border-bottom:1px solid #ccd1d6 }
+strong { text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+#status { color:#14604d; margin-right:auto; white-space:nowrap; font-size:12px }
+button, input, select, textarea { color:inherit; background:#f1f3f5; border:0; border-radius:6px; font:inherit }
+button, input, select { text-align:center; height:28px }
+select { cursor:pointer; padding:0 3px }
+#total { white-space:nowrap }
+#smaller, #larger { font-size:17px; padding:0 6px }
+@media (max-width:480px) {
+  header { gap:4px; padding:0 5px }
+  header strong { display:none }
+  #status { overflow:hidden; text-overflow:ellipsis }
+}
+button { cursor:pointer; min-width:28px; padding:0 9px }
+button:hover { background:#dfe5ed }
+button:disabled { opacity:.5; cursor:default }
+input { width:40px; appearance:textfield }
+input::-webkit-inner-spin-button { appearance:none }
+main { display:grid; justify-content:center; justify-items:center; gap:9px; min-width:100%; width:max-content; padding:51px 8px 0 }
+main.pairs { grid-template-columns:repeat(2, max-content) }
+.pairs article:last-child:nth-child(odd) { grid-column:1 / -1 }
+article { position:relative; height:var(--page-height); background:white; box-shadow:0 1px 4px #16232c30; overflow:hidden }
+article:last-child { margin-bottom:max(9px, 100vh - 51px - var(--page-height)) }
+canvas { width:100%; display:block }
+article a { position:absolute; z-index:4; border-radius:2px }
+article a:hover, article a:focus { background:#16896a22; outline:1px solid #16896a80 }
+.textLayer { --scale-round-x:1px; --scale-round-y:1px }
+#add, #send { background:#14604d; color:white; font-weight:600; white-space:nowrap }
+#add { position:fixed; z-index:30; box-shadow:0 2px 6px #0003 }
+aside, output { position:fixed; z-index:31; background:white; border-radius:12px; padding:14px; bottom:12px; box-shadow:0 3px 24px #15233338 }
+aside { left:50%; transform:translateX(-50%); width:min(480px, 96vw); max-height:80vh; overflow:auto }
+aside.top { top:50px; bottom:auto }
+blockquote { margin:10px 0; max-height:5em; overflow:auto; padding-left:10px; border-left:3px solid #69ac98; line-height:1.5; overflow-wrap:anywhere }
+textarea { width:100%; resize:vertical; padding:10px; font-size:14px; line-height:1.4 }
+footer { margin-top:10px; flex-wrap:wrap }
+#cancel { margin-right:auto }
+#error { color:#b33213 }
+output { left:12px; background:#143e35; color:white }
+</style>
+<header>
+  <button id="back" hidden title="Back to passage" aria-label="Back to passage">↩</button>
+  <strong>PDF</strong><span id="status">Loading…</span>
+  <button id="smaller" aria-label="Zoom out" title="Zoom out">−</button>
+  <select id="zoom" aria-label="Zoom" title="W for fit width, H for fit height">
+    <option value="width">Fit width</option>
+    <option value="height">Fit height</option>
+  </select>
+  <button id="larger" aria-label="Zoom in" title="Zoom in">+</button>
+  <button id="prev" aria-label="Previous page">‹</button>
+  <input id="num" type="number" min="1" aria-label="Page">
+  <span id="total"></span><button id="next" aria-label="Next page">›</button>
+</header>
+<main></main>
+<button id="add" hidden>Comment</button>
+<aside hidden aria-label="Comment on selected text">
+  <strong id="where"></strong>
+  <blockquote></blockquote>
+  <textarea rows="3" aria-label="Your comment" placeholder="Type or dictate your comment…"></textarea>
+  <div role="alert" id="error"></div>
+  <footer>
+    <button id="cancel">Cancel</button>
+    <button id="copy">Copy</button>
+    <button id="send" hidden>Send to this chat</button>
+  </footer>
+</aside>
+<output hidden></output>
+<script type="module" src="viewer.mjs"></script>
+</html>

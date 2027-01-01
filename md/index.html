@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Markdown</title>
+<link rel="stylesheet" href="katex.css">
+<link rel="stylesheet" href="viewer.css">
+<header>
+  <button id="back" title="Back" aria-label="Back" hidden>←</button>
+  <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/>
+  </svg>
+  <span id="vault"></span><span id="path"></span>
+  <span id="status" role="status">Loading…</span>
+  <a id="open" hidden>Obsidian ↗</a>
+</header>
+<main>
+  <h1></h1>
+  <div id="authors"></div>
+  <article></article>
+</main>
+<button hidden id="add">Comment</button>
+<aside hidden aria-label="Comment on selected text">
+  <strong id="where"></strong>
+  <blockquote></blockquote>
+  <textarea rows="3" aria-label="Your comment" placeholder="Type or dictate your comment…"></textarea>
+  <div role="alert" id="error"></div>
+  <footer>
+    <button id="cancel">Cancel</button>
+    <button id="copy">Copy</button>
+    <button hidden id="send">Send to this chat</button>
+  </footer>
+</aside>
+<output hidden></output>
+<script type="module" src="viewer.mjs"></script>
+</html>

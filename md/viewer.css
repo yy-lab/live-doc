@@ -1,0 +1,81 @@
+* { box-sizing:border-box }
+:root {
+  color-scheme:light dark;
+  --paper:#fffefa; --ink:#212b30; --muted:#616b70; --line:#dfdfd8;
+  --accent:#096961; --tint:#edf4ef; --warn:#9d431d; --btn:#116a60;
+  scroll-padding-top:70px;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#1b1f23; --ink:#e8e6df; --muted:#acb7bb; --line:#393f43;
+    --accent:#86d3bf; --tint:#253331; --warn:#ffa77c; --btn:#237669;
+  }
+}
+body { margin:0; background:var(--paper); color:var(--ink); font:14px system-ui }
+header, footer { display:flex; align-items:center; gap:10px }
+header {
+  position:sticky; top:0; z-index:3; background:var(--paper); height:50px;
+  border-bottom:1px solid var(--line); padding:0 20px; font-size:13px;
+}
+header > svg { color:var(--accent); flex-shrink:0 }
+#vault { font-weight:600 }
+#path { color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#path:not(:empty)::before { content:"/"; margin-right:10px; opacity:.6 }
+#status { margin-left:auto; color:var(--warn); font-size:12px; white-space:nowrap }
+#status.live { color:var(--accent) }
+#status.live::before { content:""; display:inline-block; background:currentColor; width:7px; height:7px; border-radius:50%; margin-right:5px }
+#open { text-decoration:none; font-weight:550; white-space:nowrap; padding-left:13px; border-left:1px solid var(--line) }
+main { max-width:780px; margin:clamp(32px,6vw,76px) auto 20vh; padding:0 28px; overflow-wrap:anywhere }
+h1 { font:600 clamp(27px,3vw,37px)/1.2 Charter,Georgia,serif; text-wrap:pretty; margin:0 0 20px; letter-spacing:-.02em }
+#authors { color:var(--muted); line-height:1.65; margin-bottom:20px }
+article { font:18px/1.68 Charter,Georgia,serif }
+article :is(h2,h3,h4,h5,h6) { font-family:system-ui; line-height:1.3; margin:1.6em 0 .5em; letter-spacing:-.02em }
+article :is(p,ul,ol) { margin:0 0 1em }
+article li { margin:.4em 0 }
+article :is(ul,ol) { padding-left:1.35em }
+article li::marker { color:var(--muted) }
+article li > :is(p,ul,ol) { margin:0 }
+article.paper > ul:first-child {
+  list-style:none; padding:0 0 17px; margin:0 0 22px; border-bottom:1px solid var(--line);
+  font:14px/1.55 system-ui;
+}
+article.paper > ul:first-child li { margin:6px 0 }
+a { color:var(--accent); text-underline-offset:3px; text-decoration-color:color-mix(in srgb,currentColor 45%,transparent) }
+a:hover { text-decoration-color:currentColor; background:var(--tint) }
+.missing { color:var(--muted); text-decoration:underline dotted; text-underline-offset:3px }
+::selection { background:color-mix(in srgb,var(--accent) 22%,transparent) }
+article :is(img,svg) { max-width:100%; height:auto }
+article img { display:block; margin:auto }
+article :is(pre,table,.katex-display) { display:block; overflow-x:auto; max-width:100% }
+article table { border-collapse:collapse; font:15px/1.55 system-ui }
+th,td { padding:.45em .7em; border:1px solid var(--line) }
+th,pre,code,.callout { background:var(--tint) }
+pre,.callout { border-radius:7px; padding:14px }
+.callout-title { color:var(--accent); font-weight:700 }
+.callout p:last-child { margin:0 }
+code { font: .85em/1.55 ui-monospace,monospace; border-radius:3px; padding:2px }
+hr { border:none; border-top:1px solid var(--line) }
+blockquote { margin:1em 0; padding-left:14px; border-left:3px solid var(--accent); color:var(--muted) }
+textarea,button { font:inherit; color:inherit; background:var(--tint); border:0; border-radius:7px; padding:8px 12px }
+button { font-weight:550; cursor:pointer }
+button:hover { filter:brightness(.92) }
+button:disabled { opacity:.55; cursor:default }
+#back { background:transparent; padding:3px; font-size:19px }
+#add,#send,output { color:white; background:var(--btn) }
+#add,aside,output { position:fixed; z-index:10; box-shadow:0 4px 18px #15293324 }
+aside { width:min(480px,95vw); max-height:80vh; overflow:auto; left:50%; transform:translateX(-50%); bottom:16px;
+  padding:17px; border:1px solid var(--line); background:var(--paper); border-radius:14px; overflow-wrap:anywhere }
+aside.top { top:55px; bottom:auto }
+aside blockquote { max-height:6em; overflow:auto; line-height:1.5 }
+textarea { width:100%; line-height:1.55; resize:vertical }
+footer { margin-top:10px; flex-wrap:wrap }
+#cancel { margin-right:auto }
+#error { color:var(--warn) }
+output { bottom:16px; left:16px; padding:10px; border-radius:7px }
+@media (max-width:580px) {
+  header { padding:0 12px; gap:7px }
+  main { padding:0 19px }
+  article { font-size:17px }
+  #vault { display:none }
+  #path:not(:empty)::before { content:none }
+}

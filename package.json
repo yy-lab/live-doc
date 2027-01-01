@@ -1,0 +1,17 @@
+{
+  "name": "@yy-lab/live-doc",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "live-md": "md/cli.mjs",
+    "live-pdf": "pdf/cli.mjs"
+  },
+  "files": ["md", "pdf", "queue.mjs", "dependencies.mjs"],
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {"test": "node --test tests/*.test.mjs"},
+  "dependencies": {
+    "dompurify": "3.5.2",
+    "katex": "0.19.1",
+    "pdfjs-dist": "5.4.624"
+  }
+}
